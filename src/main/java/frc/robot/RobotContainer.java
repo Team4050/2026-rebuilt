@@ -14,6 +14,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import com.ctre.phoenix6.swerve.SwerveModule.DriveRequestType;
 import com.ctre.phoenix6.swerve.SwerveRequest;
 
+import edu.wpi.first.math.geometry.Pose2d;
+import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -22,7 +24,7 @@ import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.RobotModeTriggers;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.commands.Climb;
-import frc.robot.commands.DriveStraight;
+import frc.robot.commands.Drive;
 import frc.robot.commands.Unload;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.Agitate;
@@ -238,7 +240,7 @@ public class RobotContainer {
 
     var homeClimber = Commands.sequence(climber.homeCommand(), moveToBottom).withName("Auto: Climber Home Then Bottom");
 
-    double autoSpeed = 1.0;
+    // double autoSpeed = 1.0;
 
     /**
      * Sequence:
@@ -247,16 +249,7 @@ public class RobotContainer {
      * Drive backwards 12ft Stop
      */
 
-    // var driveLeft = drivetrain
-    //     .applyRequest(() -> new SwerveRequest.RobotCentric().withVelocityX(0.0).withVelocityY(autoSpeed))
-    //     .withTimeout(1);
-
-    // var driveRight = drivetrain
-    //     .applyRequest(() -> new SwerveRequest.RobotCentric().withVelocityX(0.0).withVelocityY(-autoSpeed))
-    //     .withTimeout(1);
-
-    var autoCommand = Commands.sequence(new DriveStraight(drivetrain, 12.0), new DriveStraight(drivetrain, -12.0));
-
-    return autoCommand;
+    Pose2d targetPose = new Pose2d(2.0, 0.0, Rotation2d.kZero);
+    return new Drive(drivetrain).toPose(targetPose);
   }
 }
